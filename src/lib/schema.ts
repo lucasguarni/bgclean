@@ -24,6 +24,7 @@ export function buildWebsiteSchema(): Record<string, unknown> {
 
 export function buildBusinessSchema(pagePath = "/"): Record<string, unknown> {
   const canonicalUrl = pagePath === "/" ? siteConfig.domain : `${siteConfig.domain}${pagePath}`;
+  const logoAbsoluteUrl = `${siteConfig.domain}${siteConfig.logo.defaultSrc}`;
 
   return {
     "@context": "https://schema.org",
@@ -32,9 +33,17 @@ export function buildBusinessSchema(pagePath = "/"): Record<string, unknown> {
     name: siteConfig.name,
     legalName: siteConfig.legalName,
     alternateName: [...siteConfig.alternateNames],
+    logo: {
+      "@type": "ImageObject",
+      url: logoAbsoluteUrl,
+      width: siteConfig.logo.width,
+      height: siteConfig.logo.height,
+    },
+    image: logoAbsoluteUrl,
     brand: {
       "@type": "Brand",
       name: siteConfig.legalName,
+      logo: logoAbsoluteUrl,
       sameAs: [...siteConfig.social.sameAs],
     },
     description: siteConfig.description,

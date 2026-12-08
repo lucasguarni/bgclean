@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { Menu, MessageCircle, Sparkles, X } from "lucide-react";
+import { Menu, MessageCircle, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { ActionLink } from "@/components/ui/Button";
@@ -39,19 +40,16 @@ export function StickyHeader() {
       <div className="mx-auto flex h-20 max-w-[80rem] items-center justify-between px-4 sm:px-6">
         <Link
           href="/"
-          className="inline-flex items-center gap-2.5 text-navy-authority focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hygiene-cyan rounded-md"
+          className="inline-flex items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hygiene-cyan"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-md bg-navy-authority text-on-navy-authority">
-            <Sparkles className="h-5 w-5 text-whatsapp-emerald" aria-hidden="true" />
-          </span>
-          <span className="flex flex-col leading-tight">
-            <span className="font-display text-lg font-extrabold tracking-tight text-navy-authority">
-              {siteConfig.name}
-            </span>
-            <span className="text-[0.6875rem] font-semibold uppercase tracking-wider text-hygiene-cyan-text">
-              Limpeza Técnica • DDD {siteConfig.ddd}
-            </span>
-          </span>
+          <Image
+            src={siteConfig.logo.defaultSrc}
+            alt={siteConfig.logo.alt}
+            width={siteConfig.logo.width}
+            height={siteConfig.logo.height}
+            priority
+            className="h-[3.5rem] w-auto object-contain"
+          />
         </Link>
 
         <nav aria-label="Navegação principal" className="hidden lg:flex items-center gap-7">

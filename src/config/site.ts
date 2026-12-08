@@ -11,6 +11,14 @@ export interface GeoCoordinatesConfig {
   readonly longitude: number;
 }
 
+export interface SiteLogoConfig {
+  readonly defaultSrc: string;
+  readonly lightSrc: string;
+  readonly width: number;
+  readonly height: number;
+  readonly alt: string;
+}
+
 export interface SiteConfig {
   readonly name: string;
   readonly legalName: string;
@@ -18,6 +26,7 @@ export interface SiteConfig {
   readonly tagline: string;
   readonly description: string;
   readonly domain: string;
+  readonly logo: SiteLogoConfig;
   readonly phoneDisplay: string;
   readonly whatsappNumber: string;
   readonly email: string;
@@ -89,6 +98,13 @@ export const siteConfig: SiteConfig = {
   description:
     "Empresa especializada em higienização profunda de estofados, recuperação e polimento de mármore, limpeza pós-obra, recuperação de box de banheiro e lavagem de tapetes e cortinas em São José do Rio Preto - SP e região (DDD 17).",
   domain: normalizeUrl(process.env.NEXT_PUBLIC_SITE_URL, "https://bgclean.com.br"),
+  logo: {
+    defaultSrc: "/images/logo-bgclean-limpeza-especializada-sao-jose-do-rio-preto.webp",
+    lightSrc: "/images/logo-bgclean-limpeza-especializada-clara-sao-jose-do-rio-preto.webp",
+    width: 429,
+    height: 240,
+    alt: `${brandName} Limpeza Especializada — São José do Rio Preto e Região (DDD 17)`,
+  },
   phoneDisplay:
     (process.env.NEXT_PUBLIC_PHONE_DISPLAY ?? "(17) 99999-9999").trim() || "(17) 99999-9999",
   whatsappNumber: normalizeDigits(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER, "5517999999999"),

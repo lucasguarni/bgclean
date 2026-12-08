@@ -20,6 +20,10 @@ describe("JSON-LD schema builders", () => {
     const sameAs = schema["sameAs"] as string[];
     expect(sameAs).toContain("https://www.instagram.com/bgclean_limpezaespecializada");
 
+    const logo = schema["logo"] as { "@type": string; url: string };
+    expect(logo["@type"]).toBe("ImageObject");
+    expect(logo.url).toBe(`${siteConfig.domain}${siteConfig.logo.defaultSrc}`);
+
     const alternateName = schema["alternateName"] as string[];
     expect(alternateName).toContain("@bgclean_limpezaespecializada");
     expect(alternateName).toContain("BGClean DDD 17");

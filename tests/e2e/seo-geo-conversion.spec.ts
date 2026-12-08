@@ -115,5 +115,9 @@ test.describe("BGClean SEO, GEO, Accessibility & Conversion E2E", () => {
     expect(llmsTxt).toContain("BGClean");
     expect(llmsTxt).toContain("São José do Rio Preto");
     expect(llmsTxt).toContain("https://www.instagram.com/bgclean_limpezaespecializada");
+
+    expect((await request.get("/favicon.ico")).status()).toBe(200);
+    expect((await request.get("/icon.png")).status()).toBe(200);
+    expect((await request.get("/apple-icon.png")).status()).toBe(200);
   });
 });

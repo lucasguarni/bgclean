@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Clock, Instagram, MapPin, Phone, Sparkles } from "lucide-react";
+import { Clock, Instagram, MapPin, Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { CITIES, FEATURED_CITIES } from "@/data/cities";
 import { SERVICES } from "@/data/services";
@@ -13,13 +14,17 @@ export function Footer() {
       <div className="mx-auto max-w-[80rem] px-4 py-14 sm:px-6 lg:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-4">
-            <Link href="/" className="inline-flex items-center gap-2.5 text-on-navy-authority">
-              <span className="flex h-10 w-10 items-center justify-center rounded-md bg-navy-subtle">
-                <Sparkles className="h-5 w-5 text-whatsapp-emerald" aria-hidden="true" />
-              </span>
-              <span className="font-display text-lg font-extrabold tracking-tight">
-                {siteConfig.name}
-              </span>
+            <Link
+              href="/"
+              className="inline-flex items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hygiene-cyan"
+            >
+              <Image
+                src={siteConfig.logo.lightSrc}
+                alt={siteConfig.logo.alt}
+                width={siteConfig.logo.width}
+                height={siteConfig.logo.height}
+                className="h-[4rem] w-auto object-contain"
+              />
             </Link>
             <p className="text-sm leading-relaxed text-on-navy-subtle/85">
               {siteConfig.description}
