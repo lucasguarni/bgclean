@@ -1,0 +1,100 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+test.describe("BGClean SEO, GEO, Accessibility & Conversion E2E", () => {
+  test("Home renders SSR with single H1, valid JSON-LD, interactive controls and zero axe violations", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    const h1s = page.locator("h1");
+    await expect(h1s).toHaveCount(1);
+    await expect(h1s.first()).toContainText("São José do Rio Preto");
+
+    const jsonLdScripts = await page
+      .locator('script[type="application/ld+json"]')
+      .allTextContents();
+    expect(jsonLdScripts.length).toBeGreaterThanOrEqual(2);
+    expect(jsonLdScripts.some((s) => s.includes("HomeAndConstructionBusiness"))).toBe(true);
+    expect(jsonLdScripts.some((s) => s.includes("FAQPage"))).toBe(true);
+
+    // Interactive Before/After slider
+    const slider = page.locator('input[type="range"]').first();
+    await slider.fill("70");
+    await expect(slider).toHaveValue("70");
+
+    // Quote form submission opens WhatsApp automatically in one click
+    await page.getByLabel(/nome completo/i).fill("Mariana Oliveira");
+    await page.getByRole("textbox", { name: /whatsapp/i }).fill("17999998888");
+    await page.getByLabel(/cidade \/ bairro/i).fill("Condomínio Damha - Rio Preto");
+    const popupPromise = page.waitForEvent("popup");
+    await page.getByRole("button", { name: /receber orçamento agora/i }).click();
+    const popup = await popupPromise;
+    expect(popup.url()).toMatch(/wa\.me|api\.whatsapp\.com/);
+    await popup.close();
+    await expect(
+      page.getByRole("link", { name: /abrir whatsapp com orçamento pronto/i })
+    ).toBeVisible();
+
+    const accessibilityScan = await new AxeBuilder({ page }).analyze();
+    expect(accessibilityScan.violations).toEqual([]);
+  });
+
+  test("Service silo page renders with BreadcrumbList and contextual WhatsApp CTA", async ({
+    page,
+  }) => {
+    await page.goto("/servicos/recuperacao-de-marmore");
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator("h1")).toContainText("Mármore");
+
+    const jsonLdScripts = await page
+      .locator('script[type="application/ld+json"]')
+      .allTextContents();
+    expect(jsonLdScripts.some((s) => s.includes("BreadcrumbList"))).toBe(true);
+    expect(jsonLdScripts.some((s) => s.includes("FAQPage"))).toBe(true);
+
+    const accessibilityScan = await new AxeBuilder({ page }).analyze();
+    expect(accessibilityScan.violations).toEqual([]);
+  });
+
+  test("City silo pages (Cedral and newly added Barretos / Aparecida d'Oeste) render localized copy and pass axe", async ({
+    page,
+  }) => {
+    await page.goto("/atendimento/cedral");
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator("h1")).toContainText("Cedral");
+    await expect(page.locator("footer")).not.toContainText("Referências Regionais");
+    await expect(page.locator("footer")).toContainText("Barretos");
+
+    await page.goto("/atendimento/aparecida-d-oeste");
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator("h1")).toContainText("Aparecida d'Oeste");
+
+    const accessibilityScan = await new AxeBuilder({ page }).analyze();
+    expect(accessibilityScan.violations).toEqual([]);
+  });
+
+  test("Technical SEO & GEO endpoints (/robots.txt, /sitemap.xml, /llms.txt) return 200 with required directives", async ({
+    request,
+  }) => {
+    const robotsRes = await request.get("/robots.txt");
+    expect(robotsRes.status()).toBe(200);
+    const robotsTxt = await robotsRes.text();
+    expect(robotsTxt).toContain("GPTBot");
+    expect(robotsTxt).toContain("PerplexityBot");
+    expect(robotsTxt).toContain("Google-Extended");
+    expect(robotsTxt).toContain("OAI-SearchBot");
+
+    const sitemapRes = await request.get("/sitemap.xml");
+    expect(sitemapRes.status()).toBe(200);
+    const sitemapXml = await sitemapRes.text();
+    expect(sitemapXml).toContain("/servicos/higienizacao-de-estofados");
+    expect(sitemapXml).toContain("/atendimento/cedral");
+
+    const llmsRes = await request.get("/llms.txt");
+    expect(llmsRes.status()).toBe(200);
+    const llmsTxt = await llmsRes.text();
+    expect(llmsTxt).toContain("BGClean");
+    expect(llmsTxt).toContain("São José do Rio Preto");
+  });
+});

@@ -1,0 +1,62 @@
+import { describe, expect, it } from "vitest";
+import { siteConfig } from "@/config/site";
+import { CITIES } from "@/data/cities";
+import { HOME_FAQS, SERVICES } from "@/data/services";
+import {
+  buildBreadcrumbSchema,
+  buildBusinessSchema,
+  buildFaqSchema,
+  serializeJsonLd,
+} from "@/lib/schema";
+
+describe("JSON-LD schema builders", () => {
+  it("builds HomeAndConstructionBusiness with all 7 cities and 5 services", () => {
+    const schema = buildBusinessSchema("/");
+    expect(schema["@type"]).toBe("HomeAndConstructionBusiness");
+    expect(schema["url"]).toBe(siteConfig.domain);
+
+    const areaServed = schema["areaServed"] as Array<{ name: string }>;
+    expect(areaServed).toHaveLength(CITIES.length);
+    expect(areaServed.some((c) => c.name.includes("Cedral"))).toBe(true);
+
+    const catalog = schema["hasOfferCatalog"] as { itemListElement: unknown[] };
+    expect(catalog.itemListElement).toHaveLength(SERVICES.length);
+  });
+
+  it("builds subpage canonical URL when pagePath is provided", () => {
+    const schema = buildBusinessSchema("/servicos/recuperacao-de-marmore");
+    expect(schema["url"]).toBe(`${siteConfig.domain}/servicos/recuperacao-de-marmore`);
+  });
+
+  it("builds FAQPage schema synchronized 1:1 with FAQ items", () => {
+    const schema = buildFaqSchema(HOME_FAQS);
+    expect(schema["@type"]).toBe("FAQPage");
+    const mainEntity = schema["mainEntity"] as Array<{
+      name: string;
+      acceptedAnswer: { text: string };
+    }>;
+    expect(mainEntity).toHaveLength(HOME_FAQS.length);
+    expect(mainEntity[0]?.name).toBe(HOME_FAQS[0]?.question);
+    expect(mainEntity[0]?.acceptedAnswer.text).toBe(HOME_FAQS[0]?.answer);
+  });
+
+  it("builds BreadcrumbList schema with sequential positions", () => {
+    const schema = buildBreadcrumbSchema([
+      { name: "Início", path: "/" },
+      { name: "Serviços", path: "/#servicos" },
+      { name: "Limpeza Pós-Obra", path: "/servicos/limpeza-pos-obra" },
+    ]);
+    expect(schema["@type"]).toBe("BreadcrumbList");
+    const items = schema["itemListElement"] as Array<{ position: number; item: string }>;
+    expect(items).toHaveLength(3);
+    expect(items[0]?.item).toBe(siteConfig.domain);
+    expect(items[2]?.position).toBe(3);
+    expect(items[2]?.item).toBe(`${siteConfig.domain}/servicos/limpeza-pos-obra`);
+  });
+
+  it("escapes < characters to prevent script injection in JSON-LD", () => {
+    const serialized = serializeJsonLd({ text: "</script><script>alert(1)</script>" });
+    expect(serialized).not.toContain("</script>");
+    expect(serialized).toContain("\\u003c/script>");
+  });
+});

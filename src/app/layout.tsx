@@ -1,0 +1,66 @@
+import type { Metadata } from "next";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import type { ReactNode } from "react";
+import { Footer } from "@/components/layout/Footer";
+import { StickyHeader } from "@/components/layout/StickyHeader";
+import { siteConfig } from "@/config/site";
+import "./globals.css";
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-plus-jakarta-sans",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.domain),
+  title: {
+    default: `${siteConfig.name} — Limpeza Técnica, Estofados e Mármore em São José do Rio Preto`,
+    template: `%s`,
+  },
+  description: siteConfig.description,
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: siteConfig.name,
+    title: `${siteConfig.name} — Limpeza Técnica em São José do Rio Preto e Região`,
+    description: siteConfig.description,
+    url: siteConfig.domain,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: ReactNode;
+}>) {
+  return (
+    <html lang="pt-BR" className={`${plusJakartaSans.variable} ${inter.variable}`}>
+      <body className="min-h-screen flex flex-col bg-surface text-on-surface pb-20 lg:pb-0">
+        <a
+          href="#conteudo-principal"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-navy-authority focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-on-navy-authority"
+        >
+          Ir para o conteúdo principal
+        </a>
+        <StickyHeader />
+        <main id="conteudo-principal" className="flex-1">
+          {children}
+        </main>
+        <Footer />
+      </body>
+    </html>
+  );
+}
