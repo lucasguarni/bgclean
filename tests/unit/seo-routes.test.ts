@@ -58,7 +58,9 @@ describe("SEO & GEO routes and data catalogs", () => {
   });
 
   it("resolves catalog lookups cleanly and returns undefined for unknown slugs", () => {
-    expect(getServiceBySlug("recuperacao-de-marmore")?.name).toBe("Recuperação de Mármore");
+    expect(getServiceBySlug("recuperacao-de-marmore")?.name).toBe(
+      "Recuperação de Mármore, Granito, Pisos e Pedras"
+    );
     expect(getServiceBySlug("inexistente")).toBeUndefined();
 
     expect(slugifyCityName("Aparecida d'Oeste")).toBe("aparecida-d-oeste");

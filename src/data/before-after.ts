@@ -13,11 +13,11 @@ export interface BeforeAfterComparison {
 export const BEFORE_AFTER_CASES: readonly BeforeAfterComparison[] = [
   {
     id: "marmore-polimento",
-    title: "Polimento e Cristalização de Mármore",
+    title: "Recuperação e Polimento de Mármore, Granito e Pisos",
     serviceSlug: "recuperacao-de-marmore",
     location: "Condomínio Damha — São José do Rio Preto",
     technicalNote:
-      "Lapidação diamantada refrigerada a água (sem poeira) e cristalização mineral devolvendo brilho espelhado sem cera.",
+      "Limpeza técnica, lapidação diamantada refrigerada a água (sem poeira) e cristalização mineral em mármore, granito, pisos e pedras naturais.",
     beforeImage: {
       src: "/images/antes-polimento-marmore-sao-jose-do-rio-preto.webp",
       alt: "Piso de mármore opaco e riscado antes do polimento técnico em São José do Rio Preto",

@@ -128,77 +128,77 @@ export const SERVICES: readonly ServiceItem[] = [
   },
   {
     slug: "recuperacao-de-marmore",
-    name: "Recuperação de Mármore",
-    shortName: "Mármore",
+    name: "Recuperação de Mármore, Granito, Pisos e Pedras",
+    shortName: "Mármore, Pisos e Pedras",
     stitchScreenId: "node_937811768864871243",
     icon: "sparkles",
-    heroBadge: "Polimento e Cristalização Técnica • DDD 17",
-    h1: "Recuperação, Polimento e Cristalização de Mármore em São José do Rio Preto",
+    heroBadge: "Polimento e Limpeza de Pisos e Pedras • DDD 17",
+    h1: "Recuperação, Limpeza e Polimento de Mármore, Granito, Pisos e Pedras em São José do Rio Preto",
     shortDescription:
-      "Polimento técnico com discos diamantados, cristalização e remoção de manchas ácidas, riscos e opacidade em pisos e bancadas de mármore.",
+      "Recuperação, limpeza técnica, polimento diamantado e cristalização de mármore, granito, pisos e pedras naturais — removendo manchas ácidas, riscos e opacidade.",
     llmsDescription:
-      "Polimento técnico, cristalização e remoção de manchas ácidas ou desgaste em pisos e bancadas de mármore.",
-    entityLeadParagraph: `A ${siteConfig.name} executa recuperação, polimento diamantado e cristalização de pisos e bancadas de mármore em São José do Rio Preto e cidades do DDD 17 (Bady Bassitt, Mirassol, Cedral, Catanduva, Votuporanga e Olímpia), restaurando o brilho natural da pedra sem aplicação de ceras plásticas.`,
+      "Recuperação, limpeza técnica, polimento diamantado, cristalização e remoção de manchas ácidas ou desgaste em pisos, pedras naturais, mármore e granito.",
+    entityLeadParagraph: `A ${siteConfig.name} executa recuperação, limpeza técnica, polimento diamantado e cristalização de mármore, granito, pisos e pedras naturais em São José do Rio Preto e cidades do DDD 17 (Bady Bassitt, Mirassol, Cedral, Catanduva, Votuporanga e Olímpia), restaurando o brilho natural da superfície sem aplicação de ceras plásticas.`,
     processSteps: [
       {
         stepNumber: 1,
-        title: "Diagnóstico da Pedra e Proteção do Entorno",
+        title: "Diagnóstico da Pedra ou Piso e Proteção do Entorno",
         description:
-          "Avaliação do tipo de mármore (Carrara, Travertino, Crema Marfil, Branco Paraná), isolamento de rodapés, móveis e metais.",
+          "Avaliação do revestimento (mármore Carrara, Travertino, Crema Marfil, Branco Paraná, granito, pisos e pedras naturais), com isolamento de rodapés, móveis e metais.",
       },
       {
         stepNumber: 2,
-        title: "Desbaste e Nivelamento com Abrasivos Diamantados",
+        title: "Limpeza Profunda e Desbaste com Abrasivos Diamantados",
         description:
-          "Remoção de riscos superficiais, corrosão ácida e manchas opacas com politrizes industriais refrigeradas a água, sem levantar poeira.",
+          "Remoção de encardimento profundo, riscos superficiais, corrosão ácida e manchas opacas com politrizes industriais refrigeradas a água, sem levantar poeira.",
       },
       {
         stepNumber: 3,
         title: "Polimento Fino e Reabertura do Brilho Natural",
         description:
-          "Sequência progressiva de grãos diamantados até alcançar reflexo vítreo uniforme em toda a superfície da pedra.",
+          "Sequência progressiva de grãos diamantados até alcançar reflexo vítreo uniforme em toda a superfície de mármore, granito ou pedra.",
       },
       {
         stepNumber: 4,
         title: "Cristalização e Impermeabilização Protetora",
         description:
-          "Aplicação de selador hidro-oleofugante que reduz a porosidade do mármore e aumenta a resistência contra novas manchas.",
+          "Aplicação de selador hidro-oleofugante que reduz a porosidade do piso, mármore ou granito e aumenta a resistência contra novas manchas.",
       },
     ],
     technicalHighlights: [
+      "Recuperação e limpeza técnica para mármore, granito, pisos e pedras naturais",
       "Polimento mecânico refrigerado a água: zero poeira no ambiente",
       "Brilho natural da pedra sem películas de cera ou resina amarelada",
-      "Remoção de ataques ácidos de limão, vinho, vinagre e produtos inadequados",
-      "Atendimento especializado em pisos, escadas, lavabos e bancadas",
+      "Atendimento especializado em pisos, escadas, lavabos, pias e bancadas",
     ],
     heroImage: {
       src: "/images/recuperacao-polimento-marmore-sao-jose-do-rio-preto.webp",
-      alt: "Polimento técnico com politriz industrial em piso de mármore em São José do Rio Preto",
+      alt: "Polimento e recuperação técnica com politriz industrial em piso de mármore e pedras em São José do Rio Preto",
       width: 1200,
       height: 896,
     },
     beforeAfterId: "marmore-polimento",
     faqs: [
       {
-        question: "O polimento de mármore gera poeira dentro da residência?",
+        question: "O polimento e a limpeza de mármore, granito e pisos geram poeira na residência?",
         answer:
-          "Não, o polimento técnico de mármore é realizado com politrizes rotativas refrigeradas a água, o que elimina a suspensão de pó no ambiente. Além disso, protegemos rodapés, móveis planejados e portas com lonas plásticas antes do início, mantendo o imóvel limpo durante todo o processo de restauração.",
+          "Não, o polimento e a limpeza técnica de mármore, granito, pisos e pedras são realizados com politrizes rotativas refrigeradas a água, o que elimina a suspensão de pó no ambiente. Além disso, protegemos rodapés, móveis planejados e portas com lonas plásticas durante toda a restauração.",
       },
       {
-        question: "É possível remover manchas ácidas e opacidade de bancadas e pisos de mármore?",
+        question: "É possível remover manchas ácidas e opacidade de bancadas e pisos de mármore e granito?",
         answer:
-          "Sim, manchas causadas por limão, vinagre, vinho ou produtos de limpeza ácidos são removidas através da lapidação controlada com discos diamantados. O processo nivela a microcamada corroída da pedra e devolve o brilho espelhado original, seguido de impermeabilização para reduzir a absorção futura.",
+          "Sim, manchas causadas por limão, vinagre, vinho ou produtos inadequados em mármore, granito e pedras naturais são removidas através da lapidação controlada com discos diamantados. O processo nivela a microcamada desgastada e devolve o brilho original, seguido de impermeabilização protetora.",
       },
       {
-        question: "Vocês aplicam cera ou resina para dar brilho no mármore?",
+        question: "Vocês aplicam cera ou resina para dar brilho no mármore, granito ou pisos?",
         answer:
-          "Não utilizamos ceras comuns nem resinas acrílicas, pois esses produtos amarelam, riscam com facilidade e impedem a pedra de respirar. Nosso brilho é obtido por abrasão diamantada e cristalização mineral, entregando acabamento durável, natural e de fácil manutenção diária em Rio Preto e região.",
+          "Não utilizamos ceras comuns nem resinas acrílicas, pois esses produtos amarelam, riscam com facilidade e impedem a pedra de respirar. Nosso brilho em mármore, granito e pisos de pedra é obtido por abrasão diamantada e cristalização mineral, entregando acabamento durável em Rio Preto e região.",
       },
     ],
     seo: {
-      title: `Recuperação e Polimento de Mármore em São José do Rio Preto | ${siteConfig.name}`,
+      title: `Recuperação de Mármore, Granito, Pisos e Pedras em Rio Preto | ${siteConfig.name}`,
       description:
-        "Polimento, cristalização e remoção de manchas em pisos e bancadas de mármore em São José do Rio Preto e DDD 17. Processo sem poeira.",
+        "Recuperação, limpeza técnica, polimento e cristalização de mármore, granito, pisos e pedras em São José do Rio Preto e DDD 17. Processo sem poeira.",
     },
   },
   {

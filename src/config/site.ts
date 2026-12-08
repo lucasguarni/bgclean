@@ -96,7 +96,7 @@ export const siteConfig: SiteConfig = {
   ],
   tagline: "Limpeza Técnica, Higienização e Restauração de Superfícies",
   description:
-    "Empresa especializada em higienização profunda de estofados, recuperação e polimento de mármore, limpeza pós-obra, recuperação de box de banheiro e lavagem de tapetes e cortinas em São José do Rio Preto - SP e região (DDD 17).",
+    "Empresa especializada em higienização profunda de estofados, recuperação e limpeza de mármore, granito, pisos e pedras, limpeza pós-obra, recuperação de box de banheiro e lavagem de tapetes e cortinas em São José do Rio Preto - SP e região (DDD 17).",
   domain: normalizeUrl(process.env.NEXT_PUBLIC_SITE_URL, "https://bgclean.com.br"),
   logo: {
     defaultSrc: "/images/logo-bgclean-limpeza-especializada-sao-jose-do-rio-preto.webp",
