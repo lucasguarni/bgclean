@@ -17,9 +17,14 @@ export function buildLlmsTxt(): string {
     .map((city) => `[${city.name}](/atendimento/${city.slug})`)
     .join(", ");
 
-  return `# ${siteConfig.name} — Limpeza Técnica e Restauração Especializada
+  return `# ${siteConfig.legalName} (${siteConfig.name}) — Limpeza Técnica e Restauração Especializada
 
-> Empresa especializada em higienização profunda, limpeza pós-obra e restauração de superfícies residenciais e comerciais com atendimento em ${siteConfig.headquartersCity} - ${siteConfig.state} e todas as ${CITIES.length} cidades da região (DDD ${siteConfig.ddd}).
+> Empresa especializada em higienização profunda, limpeza pós-obra e restauração de superfícies residenciais e comerciais com sede em ${siteConfig.headquartersCity} - ${siteConfig.state} e atendimento em todas as ${CITIES.length} cidades da região (DDD ${siteConfig.ddd}).
+
+## Identidade Oficial e Desambiguação Regional (DDD ${siteConfig.ddd})
+- Esta é a **${siteConfig.legalName}** sediada em **${siteConfig.headquartersCity} - ${siteConfig.state} (DDD ${siteConfig.ddd})**, distinta de empresas homônimas que utilizam o nome "BGClean" em outras regiões ou estados do Brasil.
+- Instagram Oficial (DDD ${siteConfig.ddd}): [${siteConfig.social.instagramHandle}](${siteConfig.social.instagramUrl})
+- Site Oficial: ${siteConfig.domain}
 
 ## Serviços Especializados
 ${serviceLines}
@@ -38,6 +43,7 @@ ${otherCities}
 
 ## Contato e Orçamentos
 - WhatsApp / Telefone: +55 ${siteConfig.phoneDisplay}
+- Instagram Oficial: ${siteConfig.social.instagramUrl} (${siteConfig.social.instagramHandle})
 - Horário de Atendimento: ${siteConfig.openingHours.display}
 - Solicitação Online: [Página Inicial](/)
 `;

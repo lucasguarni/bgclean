@@ -7,6 +7,21 @@ export interface BreadcrumbItem {
   readonly path: string;
 }
 
+export function buildWebsiteSchema(): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteConfig.domain}/#website`,
+    url: siteConfig.domain,
+    name: siteConfig.legalName,
+    alternateName: [...siteConfig.alternateNames],
+    inLanguage: "pt-BR",
+    publisher: {
+      "@id": `${siteConfig.domain}/#organization`,
+    },
+  };
+}
+
 export function buildBusinessSchema(pagePath = "/"): Record<string, unknown> {
   const canonicalUrl = pagePath === "/" ? siteConfig.domain : `${siteConfig.domain}${pagePath}`;
 
@@ -16,8 +31,15 @@ export function buildBusinessSchema(pagePath = "/"): Record<string, unknown> {
     "@id": `${siteConfig.domain}/#organization`,
     name: siteConfig.name,
     legalName: siteConfig.legalName,
+    alternateName: [...siteConfig.alternateNames],
+    brand: {
+      "@type": "Brand",
+      name: siteConfig.legalName,
+      sameAs: [...siteConfig.social.sameAs],
+    },
     description: siteConfig.description,
     url: canonicalUrl,
+    sameAs: [...siteConfig.social.sameAs],
     telephone: `+${siteConfig.whatsappNumber}`,
     email: siteConfig.email,
     priceRange: "$$",
@@ -28,6 +50,12 @@ export function buildBusinessSchema(pagePath = "/"): Record<string, unknown> {
       addressRegion: siteConfig.state,
       addressCountry: "BR",
     },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: siteConfig.geo.latitude,
+      longitude: siteConfig.geo.longitude,
+    },
+    knowsAbout: SERVICES.map((service) => service.name),
     areaServed: CITIES.map((city) => ({
       "@type": "City",
       name: `${city.name} - ${city.state}`,
@@ -35,7 +63,7 @@ export function buildBusinessSchema(pagePath = "/"): Record<string, unknown> {
     })),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: `Serviços Especializados ${siteConfig.name}`,
+      name: `Serviços Especializados ${siteConfig.legalName}`,
       itemListElement: SERVICES.map((service, index) => ({
         "@type": "Offer",
         position: index + 1,

@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { MoveHorizontal } from "lucide-react";
+import { Instagram, MoveHorizontal } from "lucide-react";
+import { siteConfig } from "@/config/site";
 import type { BeforeAfterComparison } from "@/data/before-after";
 
 interface BeforeAfterCardProps {
@@ -108,6 +109,18 @@ export function BeforeAfterShowcase({
           {items.map((item) => (
             <BeforeAfterCard key={item.id} item={item} />
           ))}
+        </div>
+
+        <div className="mt-8 text-center">
+          <a
+            href={siteConfig.social.instagramUrl}
+            target="_blank"
+            rel="me noopener noreferrer"
+            className="inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-md border border-outline-subtle bg-surface-subtle px-5 py-2.5 text-sm font-semibold text-navy-authority transition-colors hover:border-hygiene-cyan hover:text-hygiene-cyan-text"
+          >
+            <Instagram className="h-4 w-4 text-hygiene-cyan-text" aria-hidden="true" />
+            <span>Veja mais resultados reais em {siteConfig.social.instagramHandle}</span>
+          </a>
         </div>
       </div>
     </section>

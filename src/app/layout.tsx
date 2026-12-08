@@ -3,7 +3,9 @@ import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { StickyHeader } from "@/components/layout/StickyHeader";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/config/site";
+import { buildWebsiteSchema } from "@/lib/schema";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -46,9 +48,13 @@ export default function RootLayout({
 }: Readonly<{
   children: ReactNode;
 }>) {
+  const websiteSchema = buildWebsiteSchema();
+
   return (
     <html lang="pt-BR" className={`${plusJakartaSans.variable} ${inter.variable}`}>
       <body className="min-h-screen flex flex-col bg-surface text-on-surface pb-20 lg:pb-0">
+        <link rel="me" href={siteConfig.social.instagramUrl} />
+        <JsonLd data={websiteSchema} />
         <a
           href="#conteudo-principal"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-navy-authority focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-on-navy-authority"

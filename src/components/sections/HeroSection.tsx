@@ -65,6 +65,7 @@ export function HeroSection() {
               width={1200}
               height={896}
               priority
+              fetchPriority="high"
               sizes="(max-width: 64rem) 100vw, 37.5rem"
               className="h-auto w-full object-cover"
             />

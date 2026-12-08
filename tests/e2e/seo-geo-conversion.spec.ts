@@ -11,12 +11,30 @@ test.describe("BGClean SEO, GEO, Accessibility & Conversion E2E", () => {
     await expect(h1s).toHaveCount(1);
     await expect(h1s.first()).toContainText("São José do Rio Preto");
 
+    // Regression test: Lighthouse requires meta[name="description"] inside <head>
+    const metaDescription = await page
+      .locator('head meta[name="description"]')
+      .getAttribute("content");
+    expect(metaDescription).toBeTruthy();
+    expect(metaDescription?.length ?? 0).toBeGreaterThan(50);
+
     const jsonLdScripts = await page
       .locator('script[type="application/ld+json"]')
       .allTextContents();
-    expect(jsonLdScripts.length).toBeGreaterThanOrEqual(2);
+    expect(jsonLdScripts.length).toBeGreaterThanOrEqual(3);
+    expect(jsonLdScripts.some((s) => s.includes("WebSite"))).toBe(true);
     expect(jsonLdScripts.some((s) => s.includes("HomeAndConstructionBusiness"))).toBe(true);
+    expect(
+      jsonLdScripts.some((s) => s.includes("https://www.instagram.com/bgclean_limpezaespecializada"))
+    ).toBe(true);
     expect(jsonLdScripts.some((s) => s.includes("FAQPage"))).toBe(true);
+
+    await expect(
+      page.locator('head link[rel="me"][href="https://www.instagram.com/bgclean_limpezaespecializada"]')
+    ).toHaveCount(1);
+    await expect(
+      page.locator('footer a[rel~="me"][href="https://www.instagram.com/bgclean_limpezaespecializada"]')
+    ).toHaveCount(1);
 
     // Interactive Before/After slider
     const slider = page.locator('input[type="range"]').first();
@@ -96,5 +114,6 @@ test.describe("BGClean SEO, GEO, Accessibility & Conversion E2E", () => {
     const llmsTxt = await llmsRes.text();
     expect(llmsTxt).toContain("BGClean");
     expect(llmsTxt).toContain("São José do Rio Preto");
+    expect(llmsTxt).toContain("https://www.instagram.com/bgclean_limpezaespecializada");
   });
 });

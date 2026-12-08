@@ -451,6 +451,10 @@ export const HOME_FAQS: readonly FaqItem[] = [
     answer:
       "Basta enviar fotos ou um vídeo curto do estofado, piso de mármore, box, tapete ou imóvel pós-obra pelo WhatsApp informando sua cidade ou bairro. Nossa equipe técnica analisa o material e responde rapidamente com um orçamento transparente, sem taxas ocultas, ou agenda visita técnica quando necessário.",
   },
+  {
+    question: "Qual é o Instagram oficial da BGClean em São José do Rio Preto e região DDD 17?",
+    answer: `O perfil oficial no Instagram da ${siteConfig.legalName} que atende São José do Rio Preto e todas as cidades da região DDD ${siteConfig.ddd} é ${siteConfig.social.instagramHandle} (${siteConfig.social.instagramUrl}). Como existem outras empresas com nome semelhante em diferentes regiões do Brasil, verifique sempre o handle oficial e o DDD ${siteConfig.ddd}.`,
+  },
 ];
 
 export function getServiceBySlug(slug: string): ServiceItem | undefined {

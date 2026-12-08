@@ -48,6 +48,8 @@ describe("SEO & GEO routes and data catalogs", () => {
     const text = await response.text();
     expect(text).toBe(buildLlmsTxt());
     expect(text).toContain(siteConfig.name);
+    expect(text).toContain("Identidade Oficial e Desambiguação Regional");
+    expect(text).toContain("https://www.instagram.com/bgclean_limpezaespecializada");
     expect(text).toContain("Cedral");
     expect(text).toContain("São José do Rio Preto");
     for (const service of SERVICES) {

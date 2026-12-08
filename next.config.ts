@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Garante que <title>, <meta name="description"> e canonical sejam sempre renderizados
+  // diretamente no <head> (sem streaming de metadata no <body>), atendendo Lighthouse e todos os crawlers de IA.
+  htmlLimitedBots: /.*/,
   images: {
     formats: ["image/avif", "image/webp"],
   },

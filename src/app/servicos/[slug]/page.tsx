@@ -132,6 +132,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                   width={service.heroImage.width}
                   height={service.heroImage.height}
                   priority
+                  fetchPriority="high"
                   sizes="(max-width: 64rem) 100vw, 37.5rem"
                   className="h-auto w-full object-cover"
                 />

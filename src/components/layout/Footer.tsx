@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clock, MapPin, Phone, Sparkles } from "lucide-react";
+import { Clock, Instagram, MapPin, Phone, Sparkles } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { CITIES, FEATURED_CITIES } from "@/data/cities";
 import { SERVICES } from "@/data/services";
@@ -34,6 +34,17 @@ export function Footer() {
                   className="font-semibold text-on-navy-authority hover:underline"
                 >
                   {siteConfig.phoneDisplay} (WhatsApp)
+                </a>
+              </p>
+              <p className="flex items-center gap-2">
+                <Instagram className="h-4 w-4 shrink-0 text-hygiene-cyan" aria-hidden="true" />
+                <a
+                  href={siteConfig.social.instagramUrl}
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  className="font-semibold text-on-navy-authority hover:underline"
+                >
+                  {siteConfig.social.instagramHandle}
                 </a>
               </p>
               <p className="flex items-center gap-2">

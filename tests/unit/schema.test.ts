@@ -6,14 +6,27 @@ import {
   buildBreadcrumbSchema,
   buildBusinessSchema,
   buildFaqSchema,
+  buildWebsiteSchema,
   serializeJsonLd,
 } from "@/lib/schema";
 
 describe("JSON-LD schema builders", () => {
-  it("builds HomeAndConstructionBusiness with all 7 cities and 5 services", () => {
+  it("builds HomeAndConstructionBusiness with entity disambiguation, sameAs, geo, 117 cities and 5 services", () => {
     const schema = buildBusinessSchema("/");
     expect(schema["@type"]).toBe("HomeAndConstructionBusiness");
     expect(schema["url"]).toBe(siteConfig.domain);
+    expect(schema["legalName"]).toBe("BGClean Limpeza Especializada");
+
+    const sameAs = schema["sameAs"] as string[];
+    expect(sameAs).toContain("https://www.instagram.com/bgclean_limpezaespecializada");
+
+    const alternateName = schema["alternateName"] as string[];
+    expect(alternateName).toContain("@bgclean_limpezaespecializada");
+    expect(alternateName).toContain("BGClean DDD 17");
+
+    const geo = schema["geo"] as { "@type": string; latitude: number; longitude: number };
+    expect(geo["@type"]).toBe("GeoCoordinates");
+    expect(typeof geo.latitude).toBe("number");
 
     const areaServed = schema["areaServed"] as Array<{ name: string }>;
     expect(areaServed).toHaveLength(CITIES.length);
@@ -21,6 +34,13 @@ describe("JSON-LD schema builders", () => {
 
     const catalog = schema["hasOfferCatalog"] as { itemListElement: unknown[] };
     expect(catalog.itemListElement).toHaveLength(SERVICES.length);
+  });
+
+  it("builds WebSite schema referencing organization publisher", () => {
+    const website = buildWebsiteSchema();
+    expect(website["@type"]).toBe("WebSite");
+    expect(website["inLanguage"]).toBe("pt-BR");
+    expect(website["publisher"]).toEqual({ "@id": `${siteConfig.domain}/#organization` });
   });
 
   it("builds subpage canonical URL when pagePath is provided", () => {
