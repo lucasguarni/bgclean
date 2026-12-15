@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { Footer } from "@/components/layout/Footer";
 import { StickyHeader } from "@/components/layout/StickyHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -53,6 +54,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className={`${plusJakartaSans.variable} ${inter.variable}`}>
       <body className="min-h-screen flex flex-col bg-surface text-on-surface pb-20 lg:pb-0">
+        <GoogleAnalytics measurementId={siteConfig.analytics.gaMeasurementId} />
         <link rel="me" href={siteConfig.social.instagramUrl} />
         <JsonLd data={websiteSchema} />
         <a

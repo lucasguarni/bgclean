@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, MessageCircle, X } from "lucide-react";
+import { TrackedWhatsAppLink } from "@/components/analytics/TrackedWhatsAppLink";
 import { siteConfig } from "@/config/site";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
-import { ActionLink } from "@/components/ui/Button";
 
 const NAV_LINKS = [
   { label: "Serviços", href: "/#servicos" },
@@ -65,10 +65,15 @@ export function StickyHeader() {
         </nav>
 
         <div className="hidden lg:flex items-center">
-          <ActionLink href={whatsappUrl} external variant="whatsapp" size="md">
+          <TrackedWhatsAppLink
+            href={whatsappUrl}
+            ctaLocation="header"
+            variant="whatsapp"
+            size="md"
+          >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             <span>Solicitar Orçamento</span>
-          </ActionLink>
+          </TrackedWhatsAppLink>
         </div>
 
         <button
@@ -108,9 +113,9 @@ export function StickyHeader() {
             ))}
           </ul>
           <div className="mt-4 pt-4 border-t border-outline-subtle">
-            <ActionLink
+            <TrackedWhatsAppLink
               href={whatsappUrl}
-              external
+              ctaLocation="header_mobile"
               variant="whatsapp"
               size="lg"
               className="w-full"
@@ -118,7 +123,7 @@ export function StickyHeader() {
             >
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
               <span>Orçamento Rápido no WhatsApp</span>
-            </ActionLink>
+            </TrackedWhatsAppLink>
           </div>
         </nav>
       )}

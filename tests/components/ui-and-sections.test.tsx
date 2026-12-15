@@ -123,6 +123,8 @@ describe("UI & Section Components + Accessibility", () => {
   it("validates and submits QuoteFormSection covering error and success states", async () => {
     const user = userEvent.setup();
     const openSpy = vi.spyOn(window, "open").mockImplementation(() => null);
+    const gtagSpy = vi.fn();
+    window.gtag = gtagSpy;
     const { container } = render(<QuoteFormSection />);
 
     await user.click(screen.getByRole("button", { name: /receber orçamento agora/i }));
@@ -130,6 +132,7 @@ describe("UI & Section Components + Accessibility", () => {
       expect(screen.getByRole("alert")).toHaveTextContent(/revise os campos/i);
     });
     expect(openSpy).not.toHaveBeenCalled();
+    expect(gtagSpy).not.toHaveBeenCalled();
 
     await user.type(screen.getByLabelText(/nome completo/i), "Mariana Oliveira");
     await user.type(screen.getByLabelText(/whatsapp/i), "17999998888");
@@ -138,6 +141,12 @@ describe("UI & Section Components + Accessibility", () => {
 
     await user.click(screen.getByRole("button", { name: /receber orçamento agora/i }));
     await waitFor(() => {
+      expect(gtagSpy).toHaveBeenCalledWith("event", "generate_lead", {
+        lead_source: "quote_form",
+        service_slug: "recuperacao-de-marmore",
+        service_name: "Recuperação de Mármore, Granito, Pisos e Pedras",
+        source_path: "/",
+      });
       expect(openSpy).toHaveBeenCalledWith(
         expect.stringContaining("https://wa.me/"),
         "_blank",
@@ -148,6 +157,7 @@ describe("UI & Section Components + Accessibility", () => {
       ).toHaveAttribute("href", expect.stringContaining("https://wa.me/"));
     });
 
+    delete window.gtag;
     openSpy.mockRestore();
     expect(await axe(container)).toHaveNoViolations();
   });

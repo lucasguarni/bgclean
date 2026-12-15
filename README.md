@@ -168,6 +168,7 @@ Todas as configurações da marca são centralizadas em [`src/config/site.ts`](s
 | `NEXT_PUBLIC_GOOGLE_BUSINESS_URL` | Público *(opcional)* | URL do Google Meu Negócio adicionada automaticamente ao `sameAs` |
 | `NEXT_PUBLIC_FACEBOOK_URL` | Público *(opcional)* | URL do Facebook adicionada automaticamente ao `sameAs` |
 | `NEXT_PUBLIC_GEO_LAT` / `NEXT_PUBLIC_GEO_LNG` | Público *(opcional)* | Coordenadas geográficas da sede (padrão: São José do Rio Preto - SP) |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Público *(opcional)* | ID do Google Analytics 4 (`G-XXXXXXXXXX`); rastreia `page_view`, `generate_lead` e `whatsapp_click` sem PII |
 | `LEAD_WEBHOOK_URL` | **Server-only** *(opcional)* | Webhook (n8n, Make, CRM) acionado pela Server Action de orçamento (timeout 3s) |
 
 ---

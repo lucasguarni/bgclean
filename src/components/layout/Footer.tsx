@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Clock, Instagram, MapPin, Phone } from "lucide-react";
+import { TrackedWhatsAppLink } from "@/components/analytics/TrackedWhatsAppLink";
 import { siteConfig } from "@/config/site";
 import { CITIES, FEATURED_CITIES } from "@/data/cities";
 import { SERVICES } from "@/data/services";
@@ -32,14 +33,14 @@ export function Footer() {
             <div className="space-y-2 text-sm">
               <p className="flex items-center gap-2">
                 <Phone className="h-4 w-4 shrink-0 text-whatsapp-emerald" aria-hidden="true" />
-                <a
+                <TrackedWhatsAppLink
                   href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  ctaLocation="footer"
+                  unstyled
                   className="font-semibold text-on-navy-authority hover:underline"
                 >
                   {siteConfig.phoneDisplay} (WhatsApp)
-                </a>
+                </TrackedWhatsAppLink>
               </p>
               <p className="flex items-center gap-2">
                 <Instagram className="h-4 w-4 shrink-0 text-hygiene-cyan" aria-hidden="true" />

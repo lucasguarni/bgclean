@@ -2,6 +2,7 @@ import Image from "next/image";
 import { CheckCircle2, MessageCircle, ShieldCheck, Wind } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { TrackedWhatsAppLink } from "@/components/analytics/TrackedWhatsAppLink";
 import { ActionLink } from "@/components/ui/Button";
 
 export function HeroSection() {
@@ -29,10 +30,10 @@ export function HeroSection() {
           </p>
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <ActionLink href={whatsappUrl} external variant="whatsapp" size="lg">
+            <TrackedWhatsAppLink href={whatsappUrl} ctaLocation="hero" variant="whatsapp" size="lg">
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
               <span>Orçamento Rápido no WhatsApp</span>
-            </ActionLink>
+            </TrackedWhatsAppLink>
             <ActionLink href="/#servicos" variant="secondary" size="lg">
               <span>Conhecer Serviços</span>
             </ActionLink>

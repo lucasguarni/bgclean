@@ -3,10 +3,12 @@
 import { useState, useTransition } from "react";
 import { AlertCircle, CheckCircle2, Loader2, MessageCircle } from "lucide-react";
 import { submitQuoteAction, type QuoteFieldName } from "@/actions/submit-quote";
+import { TrackedWhatsAppLink } from "@/components/analytics/TrackedWhatsAppLink";
+import { Button } from "@/components/ui/Button";
 import { SERVICE_SLUGS, SERVICES, type ServiceSlug } from "@/data/services";
+import { trackQuoteSubmit } from "@/lib/analytics";
 import { formatBrazilPhone } from "@/lib/validation";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
-import { ActionLink, Button } from "@/components/ui/Button";
 
 interface QuoteFormSectionProps {
   readonly defaultService?: ServiceSlug;
@@ -60,6 +62,14 @@ export function QuoteFormSection({
         return;
       }
 
+      const selectedServiceName =
+        SERVICES.find((service) => service.slug === serviceSlug)?.name ?? serviceSlug;
+      trackQuoteSubmit({
+        serviceSlug,
+        serviceName: selectedServiceName,
+        sourcePath,
+      });
+
       setStatusMessage(result.message);
       setStatusType("success");
       setWhatsappHref(result.whatsappUrl);
@@ -83,10 +93,17 @@ export function QuoteFormSection({
                 {subheading}
               </p>
               <div className="pt-2">
-                <ActionLink href={directWhatsAppUrl} external variant="outline-dark" size="md">
+                <TrackedWhatsAppLink
+                  href={directWhatsAppUrl}
+                  ctaLocation="quote_form_direct"
+                  serviceName={SERVICES.find((s) => s.slug === serviceSlug)?.name}
+                  cityName={location || undefined}
+                  variant="outline-dark"
+                  size="md"
+                >
                   <MessageCircle className="h-4 w-4 text-whatsapp-emerald" aria-hidden="true" />
                   <span>Preferir falar direto no WhatsApp</span>
-                </ActionLink>
+                </TrackedWhatsAppLink>
               </div>
             </div>
 
@@ -249,16 +266,17 @@ export function QuoteFormSection({
                         />
                         <span>{statusMessage}</span>
                       </p>
-                      <ActionLink
+                      <TrackedWhatsAppLink
                         href={whatsappHref}
-                        external
+                        ctaLocation="quote_form_fallback"
+                        serviceName={SERVICES.find((s) => s.slug === serviceSlug)?.name}
                         variant="whatsapp"
                         size="md"
                         className="w-full"
                       >
                         <MessageCircle className="h-4 w-4" aria-hidden="true" />
                         <span>Abrir WhatsApp com Orçamento Pronto</span>
-                      </ActionLink>
+                      </TrackedWhatsAppLink>
                     </div>
                   )}
                 </div>

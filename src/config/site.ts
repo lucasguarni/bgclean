@@ -19,6 +19,10 @@ export interface SiteLogoConfig {
   readonly alt: string;
 }
 
+export interface SiteAnalyticsConfig {
+  readonly gaMeasurementId?: string;
+}
+
 export interface SiteConfig {
   readonly name: string;
   readonly legalName: string;
@@ -27,6 +31,7 @@ export interface SiteConfig {
   readonly description: string;
   readonly domain: string;
   readonly logo: SiteLogoConfig;
+  readonly analytics: SiteAnalyticsConfig;
   readonly phoneDisplay: string;
   readonly whatsappNumber: string;
   readonly email: string;
@@ -64,6 +69,14 @@ function normalizeCoordinate(raw: string | undefined, fallback: number): number 
   if (!raw) return fallback;
   const parsed = Number(raw);
   return Number.isFinite(parsed) ? parsed : fallback;
+}
+
+export function normalizeGaMeasurementId(raw: string | undefined): string | undefined {
+  const value = raw?.trim();
+  if (!value || !/^G-[A-Z0-9]+$/i.test(value)) {
+    return undefined;
+  }
+  return value.toUpperCase();
 }
 
 const brandName = (process.env.NEXT_PUBLIC_BRAND_NAME ?? "BGClean").trim() || "BGClean";
@@ -104,6 +117,9 @@ export const siteConfig: SiteConfig = {
     width: 429,
     height: 240,
     alt: `${brandName} Limpeza Especializada — São José do Rio Preto e Região (DDD 17)`,
+  },
+  analytics: {
+    gaMeasurementId: normalizeGaMeasurementId(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID),
   },
   phoneDisplay:
     (process.env.NEXT_PUBLIC_PHONE_DISPLAY ?? "(17) 99999-9999").trim() || "(17) 99999-9999",

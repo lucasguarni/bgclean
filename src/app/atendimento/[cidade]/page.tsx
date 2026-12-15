@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckCircle2, MapPin, MessageCircle } from "lucide-react";
+import { TrackedWhatsAppLink } from "@/components/analytics/TrackedWhatsAppLink";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { QuoteFormSection } from "@/components/sections/QuoteFormSection";
@@ -100,10 +101,16 @@ export default async function CityLandingPage({ params }: CityPageProps) {
             </p>
 
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <ActionLink href={whatsappUrl} external variant="whatsapp" size="lg">
+              <TrackedWhatsAppLink
+                href={whatsappUrl}
+                ctaLocation="city_hero"
+                cityName={`${city.name} - ${city.state}`}
+                variant="whatsapp"
+                size="lg"
+              >
                 <MessageCircle className="h-5 w-5" aria-hidden="true" />
                 <span>Orçamento em {city.name} no WhatsApp</span>
-              </ActionLink>
+              </TrackedWhatsAppLink>
               <ActionLink href="#servicos" variant="secondary" size="lg">
                 <span>Ver Serviços Disponíveis</span>
               </ActionLink>

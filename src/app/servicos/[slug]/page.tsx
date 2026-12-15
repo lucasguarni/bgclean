@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, CheckCircle2, MapPin, MessageCircle } from "lucide-react";
+import { TrackedWhatsAppLink } from "@/components/analytics/TrackedWhatsAppLink";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { BeforeAfterShowcase } from "@/components/sections/BeforeAfterShowcase";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
@@ -114,10 +115,16 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               </p>
 
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                <ActionLink href={whatsappUrl} external variant="whatsapp" size="lg">
+                <TrackedWhatsAppLink
+                  href={whatsappUrl}
+                  ctaLocation="service_hero"
+                  serviceName={service.name}
+                  variant="whatsapp"
+                  size="lg"
+                >
                   <MessageCircle className="h-5 w-5" aria-hidden="true" />
                   <span>Orçamento para {service.shortName} no WhatsApp</span>
-                </ActionLink>
+                </TrackedWhatsAppLink>
                 <ActionLink href="#orcamento" variant="secondary" size="lg">
                   <span>Solicitar pelo Formulário</span>
                 </ActionLink>
