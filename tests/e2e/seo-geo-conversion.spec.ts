@@ -33,6 +33,9 @@ test.describe("BGClean SEO, GEO, Accessibility & Conversion E2E", () => {
       page.locator('head link[rel="me"][href="https://www.instagram.com/bgclean_limpezaespecializada"]')
     ).toHaveCount(1);
     await expect(
+      page.locator('head link[rel="ard"][href="/.well-known/ard.json"]')
+    ).toHaveCount(1);
+    await expect(
       page.locator('footer a[rel~="me"][href="https://www.instagram.com/bgclean_limpezaespecializada"]')
     ).toHaveCount(1);
 
@@ -119,5 +122,32 @@ test.describe("BGClean SEO, GEO, Accessibility & Conversion E2E", () => {
     expect((await request.get("/favicon.ico")).status()).toBe(200);
     expect((await request.get("/icon.png")).status()).toBe(200);
     expect((await request.get("/apple-icon.png")).status()).toBe(200);
+
+    // ARD v0.91 manifest & HTTP Link header
+    const ardRes = await request.get("/.well-known/ard.json");
+    expect(ardRes.status()).toBe(200);
+    expect(ardRes.headers()["link"]).toContain("/.well-known/ard.json");
+    const ardJson = (await ardRes.json()) as { entries: Array<{ identifier: string }> };
+    expect(ardJson.entries.some((e) => e.identifier === "urn:air:bgcleanriopreto:mcp:services")).toBe(
+      true
+    );
+
+    // MCP HTTP JSON-RPC endpoint
+    const mcpCardRes = await request.get("/api/mcp");
+    expect(mcpCardRes.status()).toBe(200);
+
+    const mcpCallRes = await request.post("/api/mcp", {
+      data: {
+        jsonrpc: "2.0",
+        id: 1,
+        method: "tools/call",
+        params: { name: "check_city_coverage", arguments: { city: "Cedral" } },
+      },
+    });
+    expect(mcpCallRes.status()).toBe(200);
+    const mcpCallJson = (await mcpCallRes.json()) as {
+      result: { structuredContent: { covered: boolean } };
+    };
+    expect(mcpCallJson.result.structuredContent.covered).toBe(true);
   });
 });

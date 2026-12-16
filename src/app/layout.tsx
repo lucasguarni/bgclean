@@ -5,6 +5,7 @@ import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { Footer } from "@/components/layout/Footer";
 import { StickyHeader } from "@/components/layout/StickyHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { WebMcpProvider } from "@/components/webmcp/WebMcpProvider";
 import { siteConfig } from "@/config/site";
 import { buildWebsiteSchema } from "@/lib/schema";
 import "./globals.css";
@@ -55,7 +56,9 @@ export default function RootLayout({
     <html lang="pt-BR" className={`${plusJakartaSans.variable} ${inter.variable}`}>
       <body className="min-h-screen flex flex-col bg-surface text-on-surface pb-20 lg:pb-0">
         <GoogleAnalytics measurementId={siteConfig.analytics.gaMeasurementId} />
+        <WebMcpProvider />
         <link rel="me" href={siteConfig.social.instagramUrl} />
+        <link rel="ard" href="/.well-known/ard.json" />
         <JsonLd data={websiteSchema} />
         <a
           href="#conteudo-principal"

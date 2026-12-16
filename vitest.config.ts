@@ -26,6 +26,8 @@ export default defineConfig({
         "src/app/robots.ts",
         "src/app/sitemap.ts",
         "src/app/llms.txt/route.ts",
+        "src/app/.well-known/ard.json/route.ts",
+        "src/app/api/mcp/route.ts",
       ],
       exclude: ["src/**/*.d.ts"],
       thresholds: {

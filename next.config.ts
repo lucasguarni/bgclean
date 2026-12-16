@@ -32,6 +32,10 @@ const nextConfig: NextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
           },
+          {
+            key: "Link",
+            value: "</.well-known/ard.json>; rel=\"ard\"",
+          },
         ],
       },
     ];
