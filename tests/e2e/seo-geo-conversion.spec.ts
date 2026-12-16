@@ -36,6 +36,9 @@ test.describe("BGClean SEO, GEO, Accessibility & Conversion E2E", () => {
       page.locator('head link[rel="ard"][href="/.well-known/ard.json"]')
     ).toHaveCount(1);
     await expect(
+      page.locator('head link[rel="icon"][href="/favicon-48x48.png"][sizes="48x48"]')
+    ).toHaveCount(1);
+    await expect(
       page.locator('footer a[rel~="me"][href="https://www.instagram.com/bgclean_limpezaespecializada"]')
     ).toHaveCount(1);
 
@@ -120,8 +123,11 @@ test.describe("BGClean SEO, GEO, Accessibility & Conversion E2E", () => {
     expect(llmsTxt).toContain("https://www.instagram.com/bgclean_limpezaespecializada");
 
     expect((await request.get("/favicon.ico")).status()).toBe(200);
-    expect((await request.get("/icon.png")).status()).toBe(200);
-    expect((await request.get("/apple-icon.png")).status()).toBe(200);
+    expect((await request.get("/favicon-48x48.png")).status()).toBe(200);
+    expect((await request.get("/favicon-96x96.png")).status()).toBe(200);
+    expect((await request.get("/favicon-192x192.png")).status()).toBe(200);
+    expect((await request.get("/apple-touch-icon.png")).status()).toBe(200);
+    expect((await request.get("/manifest.webmanifest")).status()).toBe(200);
 
     // ARD v0.91 manifest & HTTP Link header
     const ardRes = await request.get("/.well-known/ard.json");
