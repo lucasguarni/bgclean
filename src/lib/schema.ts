@@ -1,6 +1,6 @@
 import { siteConfig } from "@/config/site";
 import { CITIES } from "@/data/cities";
-import { SERVICES, type FaqItem } from "@/data/services";
+import { SERVICES, type FaqItem, type ServiceItem } from "@/data/services";
 
 export interface BreadcrumbItem {
   readonly name: string;
@@ -85,6 +85,36 @@ export function buildBusinessSchema(pagePath = "/"): Record<string, unknown> {
         },
       })),
     },
+  };
+}
+
+export function buildServiceSchema(service: ServiceItem): Record<string, unknown> {
+  const serviceUrl = `${siteConfig.domain}/servicos/${service.slug}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${serviceUrl}#service`,
+    name: `${service.name} em ${siteConfig.headquartersCity} (Rio Preto)`,
+    serviceType: service.name,
+    description: service.entityLeadParagraph,
+    url: serviceUrl,
+    provider: {
+      "@id": `${siteConfig.domain}/#organization`,
+    },
+    areaServed: [
+      {
+        "@type": "City",
+        name: siteConfig.headquartersCity,
+        alternateName: "Rio Preto",
+        addressRegion: siteConfig.state,
+        addressCountry: "BR",
+      },
+      {
+        "@type": "AdministrativeArea",
+        name: `Região de ${siteConfig.headquartersCity} (DDD ${siteConfig.ddd})`,
+      },
+    ],
   };
 }
 

@@ -76,9 +76,21 @@ test.describe("BGClean SEO, GEO, Accessibility & Conversion E2E", () => {
       .allTextContents();
     expect(jsonLdScripts.some((s) => s.includes("BreadcrumbList"))).toBe(true);
     expect(jsonLdScripts.some((s) => s.includes("FAQPage"))).toBe(true);
+    expect(jsonLdScripts.some((s) => s.includes('"@type":"Service"'))).toBe(true);
 
     const accessibilityScan = await new AxeBuilder({ page }).analyze();
     expect(accessibilityScan.violations).toEqual([]);
+
+    // Verify /servicos/limpeza-pos-obra dual city SEO, comparison table, checklist, and FAQs
+    await page.goto("/servicos/limpeza-pos-obra");
+    await expect(page).toHaveTitle(/Limpeza Pós-Obra em Rio Preto.*São José do Rio Preto/i);
+    await expect(page.locator("h1")).toContainText("São José do Rio Preto");
+    await expect(page.locator("h1")).toContainText("Rio Preto");
+    await expect(page.locator("table")).toHaveCount(1);
+    await expect(page.locator("#faq details")).toHaveCount(7);
+
+    const posObraA11y = await new AxeBuilder({ page }).analyze();
+    expect(posObraA11y.violations).toEqual([]);
   });
 
   test("City silo pages (Cedral and newly added Barretos / Aparecida d'Oeste) render localized copy and pass axe", async ({

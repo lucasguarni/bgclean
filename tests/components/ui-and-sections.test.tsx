@@ -10,13 +10,15 @@ import { DifferentialsBar } from "@/components/sections/DifferentialsBar";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { QuoteFormSection } from "@/components/sections/QuoteFormSection";
+import { ServiceChecklistSection } from "@/components/sections/ServiceChecklistSection";
+import { ServiceComparisonSection } from "@/components/sections/ServiceComparisonSection";
 import { ServicesGrid } from "@/components/sections/ServicesGrid";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ActionLink, Button } from "@/components/ui/Button";
 import { BEFORE_AFTER_CASES } from "@/data/before-after";
-import { HOME_FAQS } from "@/data/services";
+import { HOME_FAQS, SERVICES } from "@/data/services";
 
 vi.mock("next/image", () => ({
   default: (props: Record<string, unknown>) => {
@@ -159,6 +161,27 @@ describe("UI & Section Components + Accessibility", () => {
 
     delete window.gtag;
     openSpy.mockRestore();
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("renders ServiceChecklistSection and ServiceComparisonSection without axe violations", async () => {
+    const posObra = SERVICES.find((s) => s.slug === "limpeza-pos-obra");
+    expect(posObra).toBeDefined();
+    if (!posObra) return;
+
+    const { container } = render(
+      <>
+        <ServiceChecklistSection
+          checklist={posObra.detailedChecklist}
+          idealProfiles={posObra.idealProfiles}
+        />
+        <ServiceComparisonSection comparison={posObra.comparison} />
+      </>
+    );
+
+    expect(screen.getByText(posObra.detailedChecklist.heading)).toBeInTheDocument();
+    expect(screen.getByText(posObra.idealProfiles.heading)).toBeInTheDocument();
+    expect(screen.getByRole("table")).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
   });
 });

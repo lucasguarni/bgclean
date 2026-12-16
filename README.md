@@ -203,4 +203,3 @@ O workflow [`.github/workflows/deploy-vercel.yml`](.github/workflows/deploy-verc
 - `VERCEL_PROJECT_ID`
 
 Consulte o passo a passo completo em [`specs/004-vercel-github-action/quickstart.md`](specs/004-vercel-github-action/quickstart.md).
-

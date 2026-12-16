@@ -6,6 +6,7 @@ import {
   buildBreadcrumbSchema,
   buildBusinessSchema,
   buildFaqSchema,
+  buildServiceSchema,
   buildWebsiteSchema,
   serializeJsonLd,
 } from "@/lib/schema";
@@ -82,5 +83,34 @@ describe("JSON-LD schema builders", () => {
     const serialized = serializeJsonLd({ text: "</script><script>alert(1)</script>" });
     expect(serialized).not.toContain("</script>");
     expect(serialized).toContain("\\u003c/script>");
+  });
+
+  it("builds dedicated Service JSON-LD linked to #organization with both Rio Preto and São José do Rio Preto", () => {
+    const posObra = SERVICES.find((s) => s.slug === "limpeza-pos-obra");
+    expect(posObra).toBeDefined();
+    if (!posObra) return;
+
+    const schema = buildServiceSchema(posObra);
+    expect(schema["@type"]).toBe("Service");
+    expect(schema["@id"]).toBe(`${siteConfig.domain}/servicos/limpeza-pos-obra#service`);
+    expect(schema["serviceType"]).toBe("Limpeza Pós-Obra");
+    expect(schema["provider"]).toEqual({ "@id": `${siteConfig.domain}/#organization` });
+
+    const areaServed = schema["areaServed"] as Array<{ name: string; alternateName?: string }>;
+    expect(areaServed[0]?.name).toBe("São José do Rio Preto");
+    expect(areaServed[0]?.alternateName).toBe("Rio Preto");
+  });
+
+  it("ensures every service covers both Rio Preto and São José do Rio Preto with deep structured content", () => {
+    for (const service of SERVICES) {
+      const combinedSeo = `${service.seo.title} ${service.seo.description} ${service.h1}`;
+      expect(combinedSeo).toContain("São José do Rio Preto");
+      expect(combinedSeo).toContain("Rio Preto");
+      expect(service.detailedChecklist.groups.length).toBeGreaterThanOrEqual(3);
+      expect(service.comparison.rows.length).toBeGreaterThanOrEqual(4);
+      expect(service.idealProfiles.items.length).toBeGreaterThanOrEqual(3);
+      const minFaqs = service.slug === "limpeza-pos-obra" ? 7 : 5;
+      expect(service.faqs.length).toBeGreaterThanOrEqual(minFaqs);
+    }
   });
 });

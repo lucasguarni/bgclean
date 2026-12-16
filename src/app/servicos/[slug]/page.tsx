@@ -8,6 +8,8 @@ import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { BeforeAfterShowcase } from "@/components/sections/BeforeAfterShowcase";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { QuoteFormSection } from "@/components/sections/QuoteFormSection";
+import { ServiceChecklistSection } from "@/components/sections/ServiceChecklistSection";
+import { ServiceComparisonSection } from "@/components/sections/ServiceComparisonSection";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ActionLink } from "@/components/ui/Button";
@@ -19,6 +21,7 @@ import {
   buildBreadcrumbSchema,
   buildBusinessSchema,
   buildFaqSchema,
+  buildServiceSchema,
 } from "@/lib/schema";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -81,6 +84,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   ] as const;
 
   const businessSchema = buildBusinessSchema(pagePath);
+  const serviceSchema = buildServiceSchema(service);
   const faqSchema = buildFaqSchema(service.faqs);
   const breadcrumbSchema = buildBreadcrumbSchema(breadcrumbs);
   const whatsappUrl = buildWhatsAppUrl({ serviceName: service.name });
@@ -92,6 +96,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   return (
     <>
       <JsonLd data={businessSchema} />
+      <JsonLd data={serviceSchema} />
       <JsonLd data={faqSchema} />
       <JsonLd data={breadcrumbSchema} />
 
@@ -228,6 +233,13 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           subheading="Compare o estado original com o resultado após a aplicação do nosso protocolo técnico."
         />
       )}
+
+      <ServiceChecklistSection
+        checklist={service.detailedChecklist}
+        idealProfiles={service.idealProfiles}
+      />
+
+      <ServiceComparisonSection comparison={service.comparison} />
 
       <FaqAccordion
         items={service.faqs}
