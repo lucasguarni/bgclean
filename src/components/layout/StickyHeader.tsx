@@ -3,23 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, MessageCircle, X } from "lucide-react";
 import { TrackedWhatsAppLink } from "@/components/analytics/TrackedWhatsAppLink";
 import { siteConfig } from "@/config/site";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
-
-const NAV_LINKS = [
-  { label: "Serviços", href: "/#servicos" },
-  { label: "Antes e Depois", href: "/#antes-e-depois" },
-  { label: "Diferenciais", href: "/#diferenciais" },
-  { label: "Depoimentos", href: "/#depoimentos" },
-  { label: "Dúvidas Frequentes", href: "/#faq" },
-] as const;
+import { resolveHeaderContext } from "@/lib/navigation";
 
 export function StickyHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
-  const whatsappUrl = buildWhatsAppUrl();
+  const pathname = usePathname();
+  const { navLinks, whatsappUrl, serviceName, cityName } = resolveHeaderContext(pathname);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -53,9 +47,9 @@ export function StickyHeader() {
         </Link>
 
         <nav aria-label="Navegação principal" className="hidden lg:flex items-center gap-7">
-          {NAV_LINKS.map((item) => (
+          {navLinks.map((item) => (
             <Link
-              key={item.href}
+              key={item.label}
               href={item.href}
               className="text-sm font-semibold text-on-surface-muted hover:text-navy-authority transition-colors"
             >
@@ -68,6 +62,8 @@ export function StickyHeader() {
           <TrackedWhatsAppLink
             href={whatsappUrl}
             ctaLocation="header"
+            serviceName={serviceName}
+            cityName={cityName}
             variant="whatsapp"
             size="md"
           >
@@ -100,8 +96,8 @@ export function StickyHeader() {
           className="border-t border-outline-subtle bg-surface px-4 pb-6 pt-4 shadow-md lg:hidden"
         >
           <ul className="flex flex-col gap-2">
-            {NAV_LINKS.map((item) => (
-              <li key={item.href}>
+            {navLinks.map((item) => (
+              <li key={item.label}>
                 <Link
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
@@ -116,6 +112,8 @@ export function StickyHeader() {
             <TrackedWhatsAppLink
               href={whatsappUrl}
               ctaLocation="header_mobile"
+              serviceName={serviceName}
+              cityName={cityName}
               variant="whatsapp"
               size="lg"
               className="w-full"

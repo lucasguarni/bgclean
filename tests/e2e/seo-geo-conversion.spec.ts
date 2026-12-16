@@ -87,6 +87,14 @@ test.describe("BGClean SEO, GEO, Accessibility & Conversion E2E", () => {
     await page.goto("/atendimento/cedral");
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.locator("h1")).toContainText("Cedral");
+    await expect(
+      page.locator('header nav[aria-label="Navegação principal"] a', { hasText: "Serviços" })
+    ).toHaveAttribute("href", "#servicos");
+    await expect(
+      page.locator('header nav[aria-label="Navegação principal"] a', {
+        hasText: "Dúvidas Frequentes",
+      })
+    ).toHaveAttribute("href", "#faq");
     await expect(page.locator("footer")).not.toContainText("Referências Regionais");
     await expect(page.locator("footer")).toContainText("Barretos");
 
