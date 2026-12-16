@@ -45,8 +45,8 @@ export function StickyHeader() {
           <Image
             src={siteConfig.logo.defaultSrc}
             alt={siteConfig.logo.alt}
-            width={siteConfig.logo.width}
-            height={siteConfig.logo.height}
+            width={100}
+            height={56}
             priority
             className="h-[3.5rem] w-auto object-contain"
           />

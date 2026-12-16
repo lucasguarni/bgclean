@@ -22,8 +22,8 @@ export function Footer() {
               <Image
                 src={siteConfig.logo.lightSrc}
                 alt={siteConfig.logo.alt}
-                width={siteConfig.logo.width}
-                height={siteConfig.logo.height}
+                width={114}
+                height={64}
                 className="h-[4rem] w-auto object-contain"
               />
             </Link>
